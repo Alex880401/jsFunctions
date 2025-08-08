@@ -1,5 +1,5 @@
 // 1)
-/*
+
 function isWorkingAgePerson(age) {
    return age >= 16 && age <=64;
 }
@@ -17,10 +17,10 @@ const checkMultiplicity = function(x, y) {
 const x = prompt('Введіть чисельник');
 const y = prompt('Ведіть знаменник');
 console.log(checkMultiplicity(x, y));
-*/
+
 // 3)
 
-/*
+
 function isTriangle(a, b, c) {
     return a > 0 && b > 0 && c > 0 && a + b > c && 
     b + c > a && a + c > b;
@@ -30,7 +30,8 @@ const a = Number(prompt('Введіть довжину першої сторон
 const b = Number(prompt('Введіть довжину другої сторони'));
 const c = Number(prompt('Введіть довжину третьої сторони'));
 console.log(isTriangle(a, b, c));
-*/
+
+
 /*
 function isTriangle(a, b, c) {
     let result = '';
@@ -47,7 +48,7 @@ const c = Number(prompt('Введіть довжину третьої сторо
 isTriangle(a, b, c); */
 
 /*
-// 4)
+// 4(1))
 
 const surfaceArea = function(dim) {
     let area = 0;
@@ -83,6 +84,8 @@ const surfaceArea = function(dim) {
 const dim = Number(prompt("Введітть тип фігури: 1 - пласка, 2 - об'ємна"));
 console.log(surfaceArea(dim));
 */
+
+// 4(2))
 
 /**
  * Повертає площу поврехні фігури, параметри та розміри якої задані
@@ -144,3 +147,19 @@ const surfaceArea = function(dim, type, xx, yy, zz) {
 }
 
 console.log(surfaceArea(2,2,1,1,1));
+
+// 5)
+
+function isSimple(n) {
+    let i = 1;
+    let k = 0;
+    while (i <= n) {
+        if (n % i === 0) {
+            k++;
+        }
+        i++;
+    } 
+    return k === 2;
+}
+
+console.log(isSimple(3));
