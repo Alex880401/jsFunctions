@@ -46,6 +46,7 @@ const b = Number(prompt('Введіть довжину другої сторон
 const c = Number(prompt('Введіть довжину третьої сторони'));
 isTriangle(a, b, c); */
 
+/*
 // 4)
 
 const surfaceArea = function(dim) {
@@ -81,3 +82,65 @@ const surfaceArea = function(dim) {
 }
 const dim = Number(prompt("Введітть тип фігури: 1 - пласка, 2 - об'ємна"));
 console.log(surfaceArea(dim));
+*/
+
+/**
+ * Повертає площу поврехні фігури, параметри та розміри якої задані
+ * @param {number} dim - Розмірність фігури: 1 - пласка, 2 - об'ємна.
+ * @param {number} type - Тип фігури. Для пласких: 1 - трикутник, 2 - прямокутник. Для об'ємних: 1 - конус, 2 - паралелограм.                
+ * @param {number} xx - трикутник - 1 сторона; прямокутник - 1 сторона; конус - радіус основи; паралелограм - довжина.
+ * @param {number} yy - трикутник - 1 сторона; прямокутник - 2 сторона; конус - висота; паралелограм - ширина.
+ * @param {number} zz - трикутник - 1 сторона; квадрат - не використовуємо; конус - не використовуємо; паралелограм - висота.
+ * @returns {number}  Площа поверхні фігури. 
+ */
+const surfaceArea = function(dim, type, xx, yy, zz) {
+    let area = 0;
+    let description = '';
+        function tringle(xx, yy, zz) {
+            const p = (xx + yy + zz) / 2;
+            area = Math.sqrt(p * (p - xx) * (p - yy) * (p - zz));
+        }
+
+        function rectangle(xx, yy) {
+            area = xx * yy;
+        }
+
+        function cone(xx, yy) {
+            const pi = Math.PI;
+            area = pi * xx * (xx + Math.sqrt(xx * xx + yy * yy));
+        }
+
+        function parallelepiped(xx, yy, zz) {
+            area = 2 * ( xx * yy + yy * zz + xx * zz);
+        }
+    if (dim === 1 && type === 1) {
+        if (xx > 0 && yy > 0 && zz > 0 && xx + yy > zz && yy + zz > xx && xx + zz > yy) { 
+            tringle(xx, yy, zz);
+        } else {
+            alert('Фігура не є трикутником, перевірте введені параметри');    
+        }   
+    } else if (dim === 1 && type === 2) {
+        if (xx > 0 && yy > 0) {
+            rectangle(xx, yy);
+        } else {
+            alert('Фігура не є прямокутником, перевірте введені параметри');
+        }
+    } else if (dim === 2 && type === 1) {
+        if (xx > 0 && yy > 0) {
+            cone(xx, yy);
+        } else {
+            alert('Фігура не є конусом, перевірте введені параметри');
+        }
+    } else if (dim === 2 && type === 2) {
+        if (xx > 0 && yy > 0 && zz > 0) {
+            parallelepiped(xx, yy, zz);
+        } else {
+            alert('Фігура не є паралелограмом, перевірте введені параметри');
+        }    
+    } else {
+        alert ('Для заданої фігури розрахунок площі не передбачений, перевірте введені параметри');
+    }
+    return area;  
+}
+
+console.log(surfaceArea(2,2,1,1,1));
