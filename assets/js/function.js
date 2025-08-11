@@ -4,19 +4,21 @@ function isWorkingAgePerson(age) {
    return age >= 16 && age <=64;
 }
 
-const age = prompt ('Введіть вік кандидата');
-console.log(isWorkingAgePerson(age));
+console.log(isWorkingAgePerson(20));
 
 // 2)
 
+/**
+ * Перевіряє чи ділится перше число на друге без залишку 
+ * @param {number} x - чисельник
+ * @param {number} y - знаменник
+ * @returns {boolean} резулльтат перевірки
+ */
 const checkMultiplicity = function(x, y) {
-    let rem = x % y;
-    return rem === 0;
+    return x % y === 0;
 }
 
-const x = prompt('Введіть чисельник');
-const y = prompt('Ведіть знаменник');
-console.log(checkMultiplicity(x, y));
+console.log(checkMultiplicity(4, 2));
 
 // 3)
 
@@ -26,30 +28,10 @@ function isTriangle(a, b, c) {
     b + c > a && a + c > b;
 }
 
-const a = Number(prompt('Введіть довжину першої сторони'));
-const b = Number(prompt('Введіть довжину другої сторони'));
-const c = Number(prompt('Введіть довжину третьої сторони'));
-console.log(isTriangle(a, b, c));
+console.log(isTriangle(2, 2, 3));
 
-
-/*
-function isTriangle(a, b, c) {
-    let result = '';
-    if (a > 0 && b > 0 && c > 0 && a + b > c && b + c > a && a + c > b) {
-        result = 'існує';
-    } else result = 'не існує';
-    return console.log('Трикутник із довжиною сторін', a, b, c, result);
-    
-}
-
-const a = Number(prompt('Введіть довжину першої сторони'));
-const b = Number(prompt('Введіть довжину другої сторони'));
-const c = Number(prompt('Введіть довжину третьої сторони'));
-isTriangle(a, b, c); */
-
-/*
 // 4(1))
-
+/*
 const surfaceArea = function(dim) {
     let area = 0;
     if(dim === 1) {
@@ -90,15 +72,14 @@ console.log(surfaceArea(dim));
 /**
  * Повертає площу поврехні фігури, параметри та розміри якої задані
  * @param {number} dim - Розмірність фігури: 1 - пласка, 2 - об'ємна.
- * @param {number} type - Тип фігури. Для пласких: 1 - трикутник, 2 - прямокутник. Для об'ємних: 1 - конус, 2 - паралелограм.                
+ * @param {number} type - Тип фігури. Для пласких: 1 - трикутник, 2 - прямокутник. Для об'ємних: 1 - конус, 2 - паралелограм.
  * @param {number} xx - трикутник - 1 сторона; прямокутник - 1 сторона; конус - радіус основи; паралелограм - довжина.
- * @param {number} yy - трикутник - 1 сторона; прямокутник - 2 сторона; конус - висота; паралелограм - ширина.
- * @param {number} zz - трикутник - 1 сторона; квадрат - не використовуємо; конус - не використовуємо; паралелограм - висота.
- * @returns {number}  Площа поверхні фігури. 
+ * @param {number} yy - трикутник - 2 сторона; прямокутник - 2 сторона; конус - висота; паралелограм - ширина.
+ * @param {number} zz - трикутник - 3 сторона; квадрат - не використовуємо; конус - не використовуємо; паралелограм - висота.
+ * @returns {number} - Площа поверхні фігури. 
  */
 const surfaceArea = function(dim, type, xx, yy, zz) {
     let area = 0;
-    let description = '';
         function tringle(xx, yy, zz) {
             const p = (xx + yy + zz) / 2;
             area = Math.sqrt(p * (p - xx) * (p - yy) * (p - zz));
@@ -162,4 +143,27 @@ function isSimple(n) {
     return k === 2;
 }
 
-console.log(isSimple(3));
+console.log(isSimple(111));
+
+// 6)
+
+function itemCard (name, descrip, price, newPrice, ref="https://cdn-icons-png.flaticon.com/512/1170/1170679.png") {
+    
+    document.write('<article style="width: 400px; text-align: center; border: 1px solid black; padding: 10px">');
+        document.write(`<img src=${ref} alt="фото_товару" style="width: 100%">`);
+        document.write(`<h2>${name}</h2>`);
+        document.write(`<p>${descrip}</p>`);
+
+        if (price > newPrice) {
+            document.write(`<p style="text-decoration: line-through">Стара ціна: ${price}</p>`);
+            document.write(`<p>Знижка: ${Math.round(((price - newPrice) / price) * 100)}%</p>`);
+            document.write(`<p>Нова ціна: ${newPrice}</p>`);
+        } else {
+            document.write(`<p>Ціна: ${price}</p>`);
+        }
+    document.write('</article>');
+}
+
+itemCard ("Молоток", "Корисна річ", 100, 23, "https://media.istockphoto.com/id/1410516081/photo/silver-hammer-with-nail-puller-and-rubbery-handle-isolated-black-and-white-photo.jpg?b=1&s=612x612&w=0&k=20&c=K3qfTBrjL7Xz7N3Tfzv3zKQ9RDW9ToiR4gGde3F74gs=");
+
+
